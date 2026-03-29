@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple, Honest Staffing — Radical Transparency</title>
+
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-alt: #15181f;
+      --text: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.35);
+      --card: #1b1f27;
+      --border: #2a2f3a;
+      --green: #10b981;
+      --green-glow: rgba(16,185,129,0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    html {
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 999;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header .logo {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    header nav a {
+      margin-left: 1.5rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    header nav a:hover {
+      color: var(--accent);
+    }
+
+    main {
+      scroll-snap-type: y proximity;
+      overflow-y: scroll;
+      height: 100vh;
+    }
+
+    section {
+      min-height: 100vh;
+      scroll-snap-align: start;
+      padding: 7rem 2rem 4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    #example-candidate {
+      padding-top: 10rem;
+      padding-bottom: 10rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1, h2, h3 {
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      margin-top: 1.5rem;
+      transition: 0.2s;
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .btn:hover {
+      background: #60a5fa;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+
+    ul {
+      text-align: left;
+      margin-top: 0.5rem;
+      line-height: 1.7;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .chart {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .chart-label {
+      color: var(--text-muted);
+    }
+
+    .chart-bar {
+      height: 10px;
+      border-radius: 4px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    .green-bar {
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green-glow);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Simple, Honest Staffing</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#fees">Fees</a>
+    <a href="#tiers">Tiers</a>
+    <a href="#bonuses">Bonuses</a>
+    <a href="#recruiters">Recruiters</a>
+    <a href="#scripts">Scripts</a>
+    <a href="#example-candidate">Example</a>
+    <a href="#pricing">Cost Breakdown</a>
+    <a href="#onboarding">Onboarding</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home">
+  <div class="container">
+    <h1>Staffing that feels human again.</h1>
+    <p>
+      I’m Kamal — I run a small, local staffing agency built for employers who want honesty,
+      transparency, and long‑term success. No pressure. No inflated fees. No games.
+    </p>
+
+    <a href="tel:6464625790" class="btn">Call Me</a>
+    <p style="margin-top:1rem; color: var(--text-muted);">
+      Call or text me anytime: <strong>646‑462‑5790</strong>
+    </p>
+
+    <a href="Simple Honest Staffing.pdf" class="btn" style="margin-top:2rem;">
+      Download Our One‑Page Model (PDF)
+    </a>
+  </div>
+</section>
+
+<!-- FEES -->
+<section id="fees">
+  <div class="container">
+    <h2>How Our Fees Work</h2>
+    <p>
+      We don’t charge percentages. We don’t inflate salaries.  
+      We use flat, role‑based pricing based on real market data from BLS, Indeed, Glassdoor, and local job postings.
+    </p>
+
+    <div class="card">
+      <h3>Our Transparent Fee Tiers</h3>
+      <ul>
+        <li><strong>$5,500</strong> — Entry‑Level / General Labor</li>
+        <li><strong>$7,500</strong> — Mid‑Level / Skilled Trades</li>
+        <li><strong>$10,000</strong> — Senior / Leadership</li>
+        <li><strong>$12,500</strong> — Technical / Specialized</li>
+        <li><strong>$15,000</strong> — Executive</li>
+      </ul>
+      <p>
+        These fees are designed to cover recruiter compensation, candidate retention bonuses,
+        tools, insurance, taxes, and a slim, sustainable margin.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers">
+  <div class="container">
+    <h2>How We Classify Tiers (Based on Market Pay)</h2>
+    <p>
+      We classify each role into a tier based on the typical market pay range.  
+      We look at BLS, Indeed, Glassdoor, and real job postings, then average the midpoints.
+    </p>
+
+    <div class="card">
+      <h3>Tier Classification by Average Market Pay</h3>
+      <ul>
+        <li><strong>Tier 1 — Entry:</strong> ~$35,000–$55,000  
+          <br />Examples: general labor, warehouse, entry‑level admin
+        </li>
+        <li><strong>Tier 2 — Mid‑Level:</strong> ~$55,000–$80,000  
+          <br />Examples: skilled trades, HR generalist, CNC operator
+        </li>
+        <li><strong>Tier 3 — Senior:</strong> ~$80,000–$120,000  
+          <br />Examples: supervisors, managers, senior technicians
+        </li>
+        <li><strong>Tier 4 — Technical/Specialized:</strong> ~$120,000–$150,000  
+          <br />Examples: engineers, programmers, niche specialists
+        </li>
+        <li><strong>Tier 5 — Executive:</strong> $150,000+  
+          <br />Examples: directors, VPs, plant managers, C‑suite
+        </li>
+      </ul>
+
+      <h3 style="margin-top:1rem;">How We Determine the Tier</h3>
+      <ul>
+        <li>We pull salary data from BLS, Indeed, Glassdoor, and local postings.</li>
+        <li>We focus on the mid‑range values, not the extremes.</li>
+        <li>We calculate an average midpoint for the role.</li>
+        <li>We match that midpoint to the tier ranges above.</li>
+        <li>We apply the flat fee associated with that tier — no salary inflation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BONUSES -->
+<section id="bonuses">
+  <div class="container">
+    <h2>Candidate Retention Bonuses</h2>
+    <p>
+      We pay candidates milestone bonuses to reward long‑term commitment.
+      This reduces turnover and supports stability for both sides.
+    </p>
+
+    <div class="card">
+      <h3>Bonus Structure by Role Level</h3>
+      <ul>
+        <li><strong>Entry‑Level:</strong> $1,000 total (60d, 90d, 6mo)</li>
+        <li><strong>Mid‑Level:</strong> $1,500 total (60d, 90d, 6mo)</li>
+        <li><strong>Senior:</strong> $2,000 total (60d, 90d, 6mo, 12mo)</li>
+        <li><strong>Executive:</strong> $2,500 total (6mo, 12mo)</li>
+      </ul>
+      <p>
+        These bonuses come directly from our fee — not from employers.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUITERS -->
+<section id="recruiters">
+  <div class="container">
+    <h2>How We Pay Recruiters</h2>
+    <p>
+      Our recruiters earn based on retention, not speed.  
+      This keeps incentives aligned with quality, not pressure.
+    </p>
+
+    <div class="card">
+      <h3>Recruiter Compensation Structure</h3>
+      <ul>
+        <li><strong>$100</strong> at hire</li>
+        <li><strong>$100</strong> at 30 days</li>
+        <li><strong>Recurring monthly income</strong> from 90 days → 6 months</li>
+      </ul>
+
+      <h3 style="margin-top:1rem;">Recurring Monthly Income by Role Level</h3>
+      <ul>
+        <li><strong>Entry:</strong> ~$266/mo</li>
+        <li><strong>Mid:</strong> ~$333/mo</li>
+        <li><strong>Senior:</strong> ~$383/mo</li>
+        <li><strong>Technical:</strong> ~$450/mo</li>
+        <li><strong>Executive:</strong> ~$500/mo</li>
+      </ul>
+
+      <h3 style="margin-top:1rem;">Volume‑Based Sliding Scale</h3>
+      <ul>
+        <li><strong>1–3 placements:</strong> standard rate</li>
+        <li><strong>4–7 placements:</strong> +5% recurring</li>
+        <li><strong>8+ placements:</strong> +10% recurring + weekly payouts</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section id="scripts">
+  <div class="container">
+    <h2>Our Scripts (Open‑Source)</h2>
+    <p>
+      We share our scripts openly so other agencies can copy a calm, honest, retention‑focused approach.
+    </p>
+
+    <div class="card">
+      <h3>Employer Outreach Script</h3>
+      <p>
+        “Hey, it’s Kamal. I know you’re probably juggling a lot today, so I’ll keep this quick.
+        I run a small, local staffing agency, and I noticed you’ve been looking for a senior operations leader.
+        I actually have someone who might be a very natural fit for your environment — his name is Tony.
+      </p>
+      <p>
+        He started in the trades and worked his way up over nearly two decades.
+        He’s currently overseeing about 80 people across multiple shifts, and he’s the one they trust with Lean initiatives,
+        ISO audits, and the tough production problems that need both technical depth and calm leadership.
+      </p>
+      <p>
+        I can send over his resume and a short summary — with his contact details removed — so you can evaluate him without any pressure.
+        If he feels like a fit, we can talk next steps.
+        If not, no worries at all. It’s completely free to take a look.”
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Candidate Outreach Script</h3>
+      <p>
+        “Hey Tony, it’s Kamal. I came across your background and wanted to reach out personally.
+        I run a small, local staffing agency that focuses on honest, long‑term placements — no pressure and no games.
+      </p>
+      <p>
+        I saw your progression from the trades into senior operations leadership, and the work you’ve done with Lean, ISO,
+        and multi‑shift teams really stood out.
+        There’s a company I’m supporting that values leaders who grew from the floor and can bridge the gap between technical teams and upper management.
+      </p>
+      <p>
+        Before I share your resume with them, I always remove contact details so you’re not getting calls from people you’ve never spoken to.
+        If you’re open to it, I’d love to learn a bit more about what matters most to you in your next role.
+        No rush — we move at your pace, and I only send people to places that genuinely fit what you’re looking for.”
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLE CANDIDATE -->
+<section id="example-candidate">
+  <div class="container">
+    <h2>Example Senior‑Level Candidate</h2>
+    <p>
+      To stay transparent, here’s an example of how we talk about a real senior‑level, hard‑to‑fill role.
+      Other agencies are welcome to copy this approach.
+    </p>
+
+    <div class="card">
+      <h3>Anthony “Tony” S. — Senior Operations Manager / Plant Manager</h3>
+      <p><strong>Experience:</strong> 18 years in manufacturing, 10 in leadership</p>
+      <p><strong>Background:</strong> Started as a machinist apprentice at 19, promoted through lead, supervisor,
+        and production manager roles. Now oversees 80+ employees in a mixed CNC/fabrication environment.</p>
+      <p><strong>Highlights:</strong></p>
+      <ul>
+        <li>Reduced scrap by 22%</li>
+        <li>Improved uptime via cross‑training</li>
+        <li>Led Lean, 5S, Kaizen, ISO initiatives</li>
+        <li>ERP: Epicor, JobBOSS, NetSuite; strong safety and OSHA focus</li>
+      </ul>
+      <p><strong>Credentials:</strong> A.S. in Advanced Manufacturing, B.S. in Operations Management,
+        Lean Six Sigma Green Belt, ISO 9001 Internal Auditor.</p>
+      <p><strong>Strengths:</strong> Calm, steady leadership; deep technical credibility; trusted by hourly and
+        executive teams; excellent references from plant directors and engineering managers.</p>
+      <p><strong>Important note:</strong> When we send Tony’s resume to an employer, we remove all contact details.
+        You see a real person, not a fabricated profile, and you can evaluate him without pressure or games.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING / COST BREAKDOWN -->
+<section id="pricing">
+  <div class="container">
+    <h2>Where Your Money Goes</h2>
+    <p>
+      Every dollar is accounted for.  
+      No hidden fees. No inflated margins.
+    </p>
+
+    <div class="card">
+      <h3>Cost Breakdown</h3>
+
+      <div class="chart">
+        <div class="chart-label">Taxes</div>
+        <div class="chart-bar" style="width: 20%;"></div>
+
+        <div class="chart-label">Insurance</div>
+        <div class="chart-bar" style="width: 15%;"></div>
+
+        <div class="chart-label">Technology</div>
+        <div class="chart-bar" style="width: 15%;"></div>
+
+        <div class="chart-label">Recruiter compensation</div>
+        <div class="chart-bar" style="width: 25%;"></div>
+
+        <div class="chart-label">Candidate retention bonuses</div>
+        <div class="chart-bar" style="width: 20%;"></div>
+
+        <div class="chart-label">Agency margin (slim)</div>
+        <div class="chart-bar green-bar" style="width: 5%;"></div>
+      </div>
+
+      <p style="margin-top:1rem;">
+        Our margin stays intentionally slim so employers can hire sustainably.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- RECRUITER ONBOARDING -->
+<section id="onboarding">
+  <div class="container">
+    <h2>Recruiter Onboarding Guide (Open‑Source)</h2>
+    <p>
+      We share our recruiter onboarding approach openly so other agencies can build calmer, more ethical teams.
+    </p>
+
+    <div class="card">
+      <h3>1. Our Philosophy</h3>
+      <ul>
+        <li>We are soft‑spoken, honest, and respectful in every interaction.</li>
+        <li>We care more about long‑term retention than quick placements.</li>
+        <li>We never pressure employers or candidates into decisions.</li>
+        <li>We see recruiters as long‑term partners, not disposable closers.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem;">2. How You Earn as a Recruiter</h3>
+      <ul>
+        <li>You earn milestone payments at hire and 30 days.</li>
+        <li>You earn recurring monthly income from 90 days to 6 months.</li>
+        <li>You earn more as you maintain more active placements (volume tiers).</li>
+        <li>Your income grows as your portfolio of retained placements grows.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem;">3. How We Expect You to Communicate</h3>
+      <ul>
+        <li>Speak calmly, clearly, and respectfully — no pressure language.</li>
+        <li>Be honest about role details, pay, and expectations.</li>
+        <li>Protect candidate dignity — no blasting resumes, no ghosting.</li>
+        <li>Respect gatekeepers and HR — they are partners, not obstacles.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem;">4. How We Match Roles to Tiers</h3>
+      <ul>
+        <li>We research the role’s market pay using BLS, Indeed, Glassdoor, and postings.</li>
+        <li>We calculate an average midpoint for the role.</li>
+        <li>We assign the role to a tier based on that midpoint.</li>
+        <li>We use the flat fee tied to that tier — no salary inflation.</li>
+      </ul>
+
+      <h3 style="margin-top:1rem;">5. What Success Looks Like</h3>
+      <ul>
+        <li>Candidates who feel respected, informed, and supported.</li>
+        <li>Employers who feel calm, never pressured, and fully informed.</li>
+        <li>Placements that stay — 6 months, 12 months, and beyond.</li>
+        <li>Recruiters who build stable, recurring income over time.</li>
+      </ul>
+
+      <p style="margin-top:1rem;">
+        Other agencies are welcome to copy this onboarding approach.  
+        If more recruiters are paid for retention instead of speed, the entire industry improves.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2>Let’s Make Hiring Easier</h2>
+    <p>
+      Whether you're hiring today or exploring options, I’m here to help — calmly and without pressure.
+    </p>
+
+    <a href="tel:6464625790" class="btn">Call Me</a>
+    <p style="margin-top:1rem; color: var(--text-muted);">
+      Call or text me anytime: <strong>646‑462‑5790</strong>
+    </p>
+
+    <a href="Simple Honest Staffing.pdf" class="btn" style="margin-top:2rem;">
+      Download Our One‑Page Model (PDF)
+    </a>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
